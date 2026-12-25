@@ -1,0 +1,11 @@
+@use 'tokens' as t;
+
+:root {
+  color-scheme: light;
+  @include t.palette(#f4f1fa, #fff, #211933, #ddd5eb, #53328b, #fff);
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  @include t.palette(#191426, #261e36, #f8f2ff, #625374, #d7bcff, #221436);
+}
