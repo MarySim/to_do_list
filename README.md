@@ -7,8 +7,8 @@
 ## Ветки
 
 - `main` — описание лабораторной.
-- [lab-4](../../tree/lab-4) — версия на Sass. [PR №1](../../pull/1)
-- [lab-4-tailwind](../../tree/lab-4-tailwind) — версия на Tailwind CSS. [PR №2](../../pull/2)
+- [lab-4](https://github.com/MarySim/to_do_list/tree/lab-4) — версия на Sass. [PR №1](https://github.com/MarySim/to_do_list/pull/1)
+- [lab-4-tailwind](https://github.com/MarySim/to_do_list/tree/lab-4-tailwind) — версия на Tailwind CSS. [PR №2](https://github.com/MarySim/to_do_list/pull/2)
 
 ## Как запустить
 
