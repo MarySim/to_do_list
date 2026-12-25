@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Список задач</title>
+  <script src="js/theme.js"></script>
+  <link rel="stylesheet" href="dist/css/main.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body class="page">
+  <main class="board">
+    <header class="board__header">
+      <h1>Список задач</h1>
+      <button class="button" type="button" data-theme-toggle aria-pressed="false">Тёмная тема</button>
+    </header>
+    <div class="toolbar">
+      <div>
+        <label for="search">Поиск задач</label>
+        <input class="field" id="search" data-search type="search" placeholder="Название задачи">
+      </div>
+      <button class="button button--primary" type="button" data-add>Добавить задачу</button>
+    </div>
+    <p data-empty></p>
+    <ul class="tasks" data-list aria-label="Задачи"></ul>
+    <p class="visually-hidden" data-status role="status"></p>
+  </main>
+  <dialog class="dialog" data-dialog aria-labelledby="dialog-title">
+    <form class="dialog__form" data-form>
+      <h2 id="dialog-title"></h2>
+      <label for="task-title">Название задачи</label>
+      <input class="field" id="task-title" name="title" required maxlength="200" autofocus>
+      <div class="dialog__actions">
+        <button class="button" type="button" data-cancel>Отмена</button>
+        <button class="button button--primary" type="submit">Сохранить</button>
+      </div>
+    </form>
+  </dialog>
+  <template data-task-template>
+    <li class="task">
+      <input class="task__check" type="checkbox" data-done>
+      <label class="task__title" data-title></label>
+      <div class="task__actions">
+        <button class="button" type="button" data-edit>Изменить</button>
+        <button class="button" type="button" data-delete>Удалить</button>
+      </div>
+    </li>
+  </template>
+</body>
+</html>
