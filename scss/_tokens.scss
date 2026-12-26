@@ -1,4 +1,4 @@
-$radius: .875rem;
+$radius: 0.875rem;
 
 @mixin palette($background, $surface, $text, $border, $accent, $on-accent) {
   --bg: #{$background};
@@ -10,5 +10,7 @@ $radius: .875rem;
 }
 
 @mixin wide {
-  @media (min-width: 40rem) { @content; }
+  @media (min-width: 40rem) {
+    @content;
+  }
 }

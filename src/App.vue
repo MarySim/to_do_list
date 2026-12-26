@@ -1,39 +1,44 @@
-<script setup>
-import { nextTick, ref, watch } from 'vue';
-import { RouterLink, RouterView, useRoute, useRouter } from 'vue-router';
-import ThemeToggle from './components/ThemeToggle.vue';
-import { useUserStore } from './stores/user';
+<script setup lang="ts">
+import { nextTick, ref, watch } from 'vue'
+import { RouterLink, RouterView, useRoute, useRouter } from 'vue-router'
+import ThemeToggle from './components/ThemeToggle.vue'
+import { useUserStore } from './stores/user'
 
-const user = useUserStore();
-const route = useRoute();
-const router = useRouter();
-const dark = ref(document.documentElement.dataset.theme === 'dark');
+const user = useUserStore()
+const route = useRoute()
+const router = useRouter()
+const dark = ref(document.documentElement.dataset.theme === 'dark')
 
-watch(dark, value => {
-  const theme = value ? 'dark' : 'light';
-  document.documentElement.dataset.theme = theme;
+watch(dark, (value) => {
+  const theme = value ? 'dark' : 'light'
+  document.documentElement.dataset.theme = theme
   try {
-    localStorage.setItem('todo-theme', theme);
+    localStorage.setItem('todo-theme', theme)
   } catch {
     // The theme still works for the current page.
   }
-});
+})
 
-watch(() => route.name, async () => {
-  await nextTick();
-  document.querySelector('main h1')?.focus();
-});
+watch(
+  () => route.name,
+  async () => {
+    await nextTick()
+    document.querySelector<HTMLElement>('main h1')?.focus()
+  }
+)
 
 function logout() {
-  user.logout();
-  router.replace({ name: 'login' });
+  user.logout()
+  router.replace({ name: 'login' })
 }
 </script>
 
 <template>
   <header class="site-header">
     <nav class="site-nav" aria-label="Основная навигация">
-      <RouterLink v-if="user.currentUser" :to="{ name: 'todo' }">Задачи</RouterLink>
+      <RouterLink v-if="user.currentUser" :to="{ name: 'todo' }"
+        >Задачи</RouterLink
+      >
       <template v-else>
         <RouterLink :to="{ name: 'login' }">Вход</RouterLink>
         <RouterLink :to="{ name: 'register' }">Регистрация</RouterLink>
@@ -42,7 +47,14 @@ function logout() {
     </nav>
     <div class="site-actions">
       <ThemeToggle :dark="dark" @toggle="dark = !dark" />
-      <button v-if="user.currentUser" class="button" type="button" @click="logout">Выйти</button>
+      <button
+        v-if="user.currentUser"
+        class="button"
+        type="button"
+        @click="logout"
+      >
+        Выйти
+      </button>
     </div>
   </header>
   <RouterView />
