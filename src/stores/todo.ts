@@ -1,43 +1,61 @@
 import { defineStore } from 'pinia'
-import type { TodoState } from '../types/todo'
-import { deserializeTodo } from '../storage/persisted'
+import { ref, watch } from 'vue'
+import type { Todo, TodoDraft } from '../domain/todo'
+import type { TodoResult } from '../application/todoService'
+import { todoService } from '../setup/todo'
 import { useUserStore } from './user'
 
-export const useTodoStore = defineStore('todo-by-user', {
-  state: (): TodoState => ({ tasks: [] }),
-  getters: {
-    currentTasks(state) {
-      const owner = useUserStore().currentUser
-      return owner
-        ? state.tasks.filter((task) => task.ownerId === owner.id)
-        : []
+export const useTodoStore = defineStore('todo', () => {
+  const user = useUserStore()
+  const currentTasks = ref<Todo[]>([])
+  const error = ref('')
+  const requireUser = 'Сначала войдите в аккаунт.'
+
+  function apply(result: TodoResult): boolean {
+    if ('error' in result) {
+      error.value = result.error
+      return false
     }
-  },
-  actions: {
-    add(title: string) {
-      const owner = useUserStore().currentUser
-      if (owner)
-        this.tasks.push({
-          id: crypto.randomUUID(),
-          ownerId: owner.id,
-          title,
-          done: false
-        })
-    },
-    rename(id: string, title: string) {
-      const task = this.currentTasks.find((item) => item.id === id)
-      if (task) task.title = title
-    },
-    toggle(id: string, done: boolean) {
-      const task = this.currentTasks.find((item) => item.id === id)
-      if (task) task.done = done
-    },
-    remove(id: string) {
-      const task = this.currentTasks.find((item) => item.id === id)
-      if (task) this.tasks = this.tasks.filter((item) => item !== task)
-    }
-  },
-  persist: {
-    serializer: { serialize: JSON.stringify, deserialize: deserializeTodo }
+    error.value = ''
+    currentTasks.value = result.tasks
+    return true
   }
+
+  watch(
+    () => user.currentUser?.id,
+    (id) => {
+      currentTasks.value = []
+      error.value = ''
+      if (id) apply(todoService.load(id))
+    },
+    { immediate: true, flush: 'sync' }
+  )
+
+  function save(draft: TodoDraft, id?: string): string | null {
+    const owner = user.currentUser
+    if (!owner) return requireUser
+    const result =
+      id === undefined
+        ? todoService.create(owner.id, draft)
+        : todoService.edit(owner.id, id, draft)
+    if ('error' in result) return result.error
+    apply(result)
+    return null
+  }
+
+  function remove(id: string): boolean {
+    const owner = user.currentUser
+    return owner
+      ? apply(todoService.remove(owner.id, id))
+      : apply({ error: requireUser })
+  }
+
+  function toggle(id: string, done: boolean): boolean {
+    const owner = user.currentUser
+    return owner
+      ? apply(todoService.complete(owner.id, id, done))
+      : apply({ error: requireUser })
+  }
+
+  return { currentTasks, error, save, remove, toggle }
 })
