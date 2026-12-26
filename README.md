@@ -22,3 +22,9 @@ npm run dev
 ## Проверка
 
 Lighthouse Accessibility в режиме Snapshot — 100 баллов на компьютере и телефоне в обеих темах и с открытым окном задачи.
+
+## Публикация
+
+[Открыть To-do List](https://marysim-todo-lab-6.sinceresunbird4096.chatgpt.site)
+
+Сборка из `dist/` опубликована как статический сайт через Sites.
