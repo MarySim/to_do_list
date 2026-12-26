@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import TodoItem from './TodoItem.vue'
-import type { Todo, TodoEvents } from '../types/todo'
+import type { Todo } from '../domain/todo'
+import type { TodoEvents } from '../types/todo'
 defineProps<{ tasks: Todo[]; searching: boolean }>()
 defineEmits<TodoEvents>()
 </script>

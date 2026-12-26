@@ -1,13 +1,4 @@
-export interface Todo {
-  id: string
-  ownerId: string
-  title: string
-  done: boolean
-}
-
-export interface TodoState {
-  tasks: Todo[]
-}
+import type { Todo } from '../domain/todo'
 
 export interface TodoEvents {
   toggle: [id: string, done: boolean]

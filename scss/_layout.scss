@@ -200,3 +200,83 @@ h1 {
   gap: 1rem;
   margin-top: 1.5rem;
 }
+
+.todo-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+.todo-tab[aria-selected='true'] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+.todo-panel {
+  min-height: 3rem;
+}
+.todo-filters > div {
+  min-width: 0;
+}
+.todo-check-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  cursor: pointer;
+}
+.todo-details {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+.dialog summary {
+  cursor: pointer;
+  padding: 0.375rem 0;
+  color: var(--accent);
+  font-weight: 600;
+}
+.task__body {
+  flex: 1;
+  min-width: 0;
+}
+.task__meta,
+.task__tags {
+  display: flex;
+  gap: 0.35rem 0.6rem;
+  flex-wrap: wrap;
+  align-items: center;
+  overflow-wrap: anywhere;
+}
+.task__meta {
+  margin-top: 0.375rem;
+  font-size: 0.875rem;
+}
+.task__tags {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.task__tags li,
+.task__priority {
+  padding: 0.125rem 0.45rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+}
+.task__priority {
+  font-weight: 600;
+  color: #4b405e;
+  background: #eee8f5;
+}
+[data-priority='1'] {
+  color: #224e75;
+  background: #e2efff;
+}
+[data-priority='2'] {
+  color: #6a4109;
+  background: #fff0cc;
+}
+[data-priority='3'] {
+  color: #81273d;
+  background: #ffe4e9;
+}
