@@ -1,17 +1,18 @@
 <!doctype html>
 <html lang="ru">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Список задач</title>
-  <script>
-    try {
-      if (localStorage.getItem('todo-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
-    } catch {}
-  </script>
-</head>
-<body class="page">
-  <div id="app"></div>
-  <script type="module" src="/src/main.js"></script>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Список задач</title>
+    <script>
+      try {
+        if (localStorage.getItem('todo-theme') === 'dark')
+          document.documentElement.dataset.theme = 'dark'
+      } catch {}
+    </script>
+  </head>
+  <body class="page">
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
 </html>
